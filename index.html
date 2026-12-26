@@ -1,1098 +1,899 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
+  <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Md. Aber Islam - AI/ML Engineer</title>
-    <meta name="description" content="Md. Aber Islam, AI/ML Engineer at Nybsys Inc. Building agentic systems, Bangla NLP tools, speech pipelines, and computer vision applications.">
+    <title>Md. Aber Islam, AI/ML Engineer</title>
+    <meta
+      name="description"
+      content="AI/ML Engineer at Nybsys Inc in Dhaka, Bangladesh. Production AI agents, self-hosted LLM serving with vLLM, Bangla NLP, real-time voice AI and computer vision.">
     <link rel="canonical" href="https://iamaber.github.io/portfolio-website/">
     <meta property="og:type" content="website">
-    <meta property="og:site_name" content="Md. Aber Islam — AI/ML Engineer">
-    <meta property="og:title" content="Md. Aber Islam — AI/ML Engineer">
-    <meta property="og:description" content="AI/ML Engineer at Nybsys Inc building agentic systems, Bangla NLP tools, speech pipelines, and computer vision applications.">
-    <meta property="og:url" content="https://iamaber.github.io/portfolio-website/">
+    <meta property="og:site_name" content="Md. Aber Islam">
+    <meta property="og:title" content="Md. Aber Islam, AI/ML Engineer">
+    <meta
+      property="og:description"
+      content="AI/ML Engineer at Nybsys Inc in Dhaka, Bangladesh. Production AI agents, self-hosted LLM serving with vLLM, Bangla NLP, real-time voice AI and computer vision.">
+    <meta
+      property="og:url"
+      content="https://iamaber.github.io/portfolio-website/">
     <meta name="twitter:card" content="summary">
-    <meta name="twitter:title" content="Md. Aber Islam — AI/ML Engineer">
-    <meta name="twitter:description" content="AI/ML Engineer at Nybsys Inc building agentic systems, Bangla NLP tools, speech pipelines, and computer vision applications.">
-    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230a0a0a'/%3E%3Ctext x='16' y='23' font-family='monospace' font-size='19' font-weight='bold' fill='%2300ff88' text-anchor='middle'%3EA%3C/text%3E%3C/svg%3E">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" integrity="sha512-9usAa10IRO0HhonpyAIVpjrylPvoDwiPUiKdWk5t3PyolY1cOd4DSE0Ga+ri4AuTroPR5aQvXU9xC6qOPnzFeg==" crossorigin="anonymous" referrerpolicy="no-referrer">
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        :root {
-            --bg-primary: #0a0a0a;
-            --bg-secondary: #1a1a1a;
-            --text-primary: #ffffff;
-            --text-secondary: #b0b0b0;
-            --accent: #00ff88;
-            --border: #333;
-            --hover: #2a2a2a;
-        }
-
-        body {
-            font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace;
-            background: var(--bg-primary);
-            color: var(--text-primary);
-            line-height: 1.6;
-            overflow-x: hidden;
-        }
-
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 0 20px;
-        }
-
-        a:focus-visible,
-        button:focus-visible,
-        section:focus-visible {
-            outline: 2px solid var(--accent);
-            outline-offset: 4px;
-        }
-
-        section[id] {
-            scroll-margin-top: 100px;
-        }
-
-        .skip-link {
-            position: fixed;
-            top: 1rem;
-            left: 1rem;
-            z-index: 1001;
-            padding: 0.75rem 1rem;
-            background: var(--bg-primary);
-            color: var(--accent);
-            transform: translateY(-200%);
-        }
-
-        .skip-link:focus {
-            transform: translateY(0);
-        }
-
-        /* Header */
-        header {
-            position: fixed;
-            top: 0;
-            width: 100%;
-            background: rgba(10, 10, 10, 0.95);
-            backdrop-filter: blur(10px);
-            z-index: 1000;
-            border-bottom: 1px solid var(--border);
-        }
-
-        nav {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 1rem 0;
-        }
-
-        .logo {
-            font-size: 1.5rem;
-            font-weight: bold;
-            color: var(--accent);
-            text-decoration: none;
-            display: inline-flex;
-            align-items: center;
-            min-height: 44px;
-        }
-
-        .nav-links {
-            display: flex;
-            list-style: none;
-            gap: 2rem;
-        }
-
-        .nav-links a {
-            display: inline-flex;
-            align-items: center;
-            min-height: 44px;
-            color: var(--text-secondary);
-            text-decoration: none;
-            transition: color 0.3s ease;
-            position: relative;
-        }
-
-        .nav-links a:hover,
-        .nav-links a:focus-visible,
-        .nav-links a.active {
-            color: var(--accent);
-        }
-
-        .nav-links a::after {
-            content: '';
-            position: absolute;
-            width: 0;
-            height: 2px;
-            bottom: -5px;
-            left: 0;
-            background: var(--accent);
-            transition: width 0.3s ease;
-        }
-
-        .nav-links a:hover::after,
-        .nav-links a:focus-visible::after,
-        .nav-links a.active::after {
-            width: 100%;
-        }
-
-        /* Hero Section */
-        .hero {
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            text-align: center;
-            background: linear-gradient(135deg, var(--bg-primary) 0%, var(--bg-secondary) 100%);
-            position: relative;
-        }
-
-        .hero::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grid" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M 10 0 L 0 0 0 10" fill="none" stroke="%23333" stroke-width="0.5"/></pattern></defs><rect width="100" height="100" fill="url(%23grid)"/></svg>');
-            opacity: 0.3;
-        }
-
-        .hero-content {
-            position: relative;
-            z-index: 1;
-            max-width: 100%;
-            padding: 7rem 20px 3rem;
-        }
-
-        .hero h1 {
-            font-size: 3.5rem;
-            margin-bottom: 1rem;
-            background: linear-gradient(45deg, var(--text-primary), var(--accent));
-            -webkit-background-clip: text;
-            background-clip: text;
-            -webkit-text-fill-color: transparent;
-            animation: glow 2s ease-in-out infinite alternate;
-        }
-
-        @keyframes glow {
-            from { text-shadow: 0 0 20px rgba(0, 255, 136, 0.3); }
-            to { text-shadow: 0 0 30px rgba(0, 255, 136, 0.5); }
-        }
-
-        .hero p {
-            font-size: 1.2rem;
-            color: var(--text-secondary);
-            margin-bottom: 2rem;
-        }
-
-        .cta-buttons {
-            display: flex;
-            gap: 1rem;
-            justify-content: center;
-            flex-wrap: wrap;
-        }
-
-        .btn {
-            padding: 12px 24px;
-            border: 2px solid var(--accent);
-            background: transparent;
-            color: var(--accent);
-            text-decoration: none;
-            border-radius: 5px;
-            transition: all 0.3s ease;
-            font-family: inherit;
-            cursor: pointer;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .btn::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: -100%;
-            width: 100%;
-            height: 100%;
-            background: var(--accent);
-            transition: left 0.3s ease;
-            z-index: -1;
-        }
-
-        .btn:hover::before {
-            left: 0;
-        }
-
-        .btn:hover {
-            color: var(--bg-primary);
-            transform: translateY(-2px);
-        }
-
-        /* Sections */
-        .section {
-            padding: 6rem 0;
-        }
-
-        .section-title {
-            font-size: 2.5rem;
-            text-align: center;
-            margin-bottom: 3rem;
-            position: relative;
-        }
-
-        .section-title::after {
-            content: '';
-            position: absolute;
-            width: 50px;
-            height: 3px;
-            background: var(--accent);
-            bottom: -10px;
-            left: 50%;
-            transform: translateX(-50%);
-        }
-
-        /* About */
-        .about-content {
-            display: grid;
-            grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
-            gap: 3rem;
-            align-items: center;
-        }
-
-        .about-text {
-            background: var(--bg-secondary);
-            padding: 2rem;
-            border-radius: 10px;
-            border: 1px solid var(--border);
-        }
-
-        .about-text p + p,
-        .about-text h3 {
-            margin-top: 1.5rem;
-        }
-
-        .about-text h3 {
-            color: var(--accent);
-            margin-bottom: 0.5rem;
-        }
-
-        .about-text,
-        .skill-tag,
-        .tech-tag,
-        .project-card,
-        .experience-item {
-            overflow-wrap: anywhere;
-        }
-
-        .skills-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
-            gap: 2rem;
-        }
-
-        .skill-category {
-            background: var(--bg-secondary);
-            padding: 1.5rem;
-            border-radius: 10px;
-            border: 1px solid var(--border);
-            transition: transform 0.3s ease;
-        }
-
-        .skill-category:hover {
-            transform: translateY(-5px);
-            border-color: var(--accent);
-        }
-
-        .skill-category h3 {
-            color: var(--accent);
-            margin-bottom: 1rem;
-            font-size: 1.1rem;
-        }
-
-        .skill-tags {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.5rem;
-        }
-
-        .skill-tag {
-            background: var(--hover);
-            padding: 0.25rem 0.75rem;
-            border-radius: 15px;
-            font-size: 0.85rem;
-            color: var(--text-secondary);
-            border: 1px solid var(--border);
-        }
-
-        /* Projects */
-        .projects-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(min(100%, 350px), 1fr));
-            gap: 2rem;
-        }
-
-        .project-card {
-            background: var(--bg-secondary);
-            border-radius: 10px;
-            overflow: hidden;
-            border: 1px solid var(--border);
-            transition: all 0.3s ease;
-            position: relative;
-        }
-
-        .project-card:hover {
-            transform: translateY(-10px);
-            border-color: var(--accent);
-            box-shadow: 0 20px 40px rgba(0, 255, 136, 0.1);
-        }
-
-        .project-header {
-            padding: 1.5rem;
-            border-bottom: 1px solid var(--border);
-        }
-
-        .project-title {
-            color: var(--accent);
-            font-size: 1.2rem;
-            margin-bottom: 0.5rem;
-        }
-
-        .project-description {
-            color: var(--text-secondary);
-            font-size: 0.9rem;
-            line-height: 1.5;
-        }
-
-        .project-tech {
-            padding: 1rem 1.5rem;
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.5rem;
-        }
-
-        .tech-tag {
-            background: var(--hover);
-            color: var(--accent);
-            padding: 0.25rem 0.75rem;
-            border-radius: 15px;
-            font-size: 0.8rem;
-            border: 1px solid var(--accent);
-        }
-
-        .project-links {
-            padding: 1.5rem;
-            display: flex;
-            flex-wrap: wrap;
-            gap: 1rem;
-        }
-
-        .project-link {
-            color: var(--accent);
-            text-decoration: none;
-            font-size: 0.9rem;
-            display: flex;
-            align-items: center;
-            min-height: 44px;
-            gap: 0.5rem;
-            transition: opacity 0.3s ease;
-        }
-
-        .project-link:hover {
-            opacity: 0.7;
-        }
-
-        /* Experience */
-        .experience-item {
-            background: var(--bg-secondary);
-            padding: 2rem;
-            border-radius: 10px;
-            border: 1px solid var(--border);
-            margin-bottom: 2rem;
-            position: relative;
-        }
-
-        .experience-item::before {
-            content: '';
-            position: absolute;
-            left: -1px;
-            top: 0;
-            bottom: 0;
-            width: 3px;
-            background: var(--accent);
-            border-radius: 0 3px 3px 0;
-        }
-
-        .experience-header {
-            margin-bottom: 1rem;
-        }
-
-        .experience-title {
-            font-size: 1.3rem;
-            color: var(--accent);
-            margin-bottom: 0.5rem;
-        }
-
-        .experience-company {
-            color: var(--text-secondary);
-            font-size: 1rem;
-            margin-bottom: 0.25rem;
-        }
-
-        .experience-duration {
-            color: var(--text-secondary);
-            font-size: 0.9rem;
-        }
-
-        .experience-description {
-            color: var(--text-secondary);
-            line-height: 1.6;
-        }
-
-        .experience-description li {
-            margin-bottom: 0.5rem;
-        }
-
-        .experience-description ul {
-            padding-left: 1.25rem;
-        }
-
-        /* Contact */
-        .contact-content {
-            text-align: center;
-            max-width: 600px;
-            margin: 0 auto;
-        }
-
-        .contact-links {
-            display: flex;
-            justify-content: center;
-            gap: 2rem;
-            margin-top: 2rem;
-            flex-wrap: wrap;
-        }
-
-        .contact-link {
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-            color: var(--text-secondary);
-            text-decoration: none;
-            transition: color 0.3s ease;
-            padding: 1rem;
-            border: 1px solid var(--border);
-            border-radius: 10px;
-            background: var(--bg-secondary);
-            max-width: 100%;
-            min-width: 0;
-            overflow-wrap: anywhere;
-        }
-
-        .contact-link span {
-            min-width: 0;
-        }
-
-        .contact-link:hover {
-            color: var(--accent);
-            border-color: var(--accent);
-        }
-
-        /* Footer */
-        footer {
-            background: var(--bg-secondary);
-            padding: 2rem 0;
-            text-align: center;
-            border-top: 1px solid var(--border);
-        }
-
-        /* Mobile Responsiveness */
-        .mobile-menu {
-            display: none;
-            cursor: pointer;
-            font-size: 1.5rem;
-            color: var(--text-primary);
-            background: transparent;
-            border: 1px solid var(--border);
-            border-radius: 5px;
-            min-width: 44px;
-            min-height: 44px;
-            align-items: center;
-            justify-content: center;
-        }
-
-        @media (max-width: 768px) {
-            nav {
-                flex-wrap: wrap;
-                gap: 0.5rem;
-            }
-
-            .nav-links {
-                flex-wrap: wrap;
-                gap: 0.5rem 1rem;
-            }
-
-            .navigation-ready .nav-links {
-                display: none;
-                position: absolute;
-                top: 100%;
-                left: 0;
-                width: 100%;
-                background: var(--bg-secondary);
-                flex-direction: column;
-                padding: 1rem;
-                border-top: 1px solid var(--border);
-                max-height: calc(100dvh - 80px);
-                overflow-y: auto;
-            }
-
-            .navigation-ready .nav-links.active {
-                display: flex;
-            }
-
-            .navigation-ready .mobile-menu {
-                display: inline-flex;
-            }
-
-            .nav-links a {
-                padding: 0.25rem 0.5rem;
-            }
-
-            .hero h1 {
-                font-size: 2.5rem;
-            }
-
-            .about-content {
-                grid-template-columns: 1fr;
-            }
-
-            .cta-buttons {
-                flex-direction: column;
-                align-items: center;
-            }
-
-            .projects-grid {
-                grid-template-columns: 1fr;
-            }
-        }
-
-        /* Smooth scrolling */
-        html {
-            scroll-behavior: smooth;
-        }
-
-        /* Loading animation */
-        .fade-in.animate-on-scroll {
-            opacity: 0;
-            transform: translateY(30px);
-            transition: all 0.6s ease;
-        }
-
-        .fade-in.visible {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
-        .fade-in:focus-within {
-            opacity: 1;
-            transform: none;
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-            html {
-                scroll-behavior: auto;
-            }
-
-            *, *::before, *::after {
-                animation: none !important;
-                transition: none !important;
-            }
-
-            .fade-in.animate-on-scroll,
-            .project-card:hover,
-            .skill-category:hover,
-            .btn:hover {
-                opacity: 1;
-                transform: none;
-            }
-        }
-    </style>
-</head>
-<body>
-    <a class="skip-link" href="#home">Skip to main content</a>
-    <header>
-        <nav class="container" aria-label="Main navigation">
-            <a class="logo" href="#home" aria-label="Md. Aber Islam — back to top">
-                <i class="fas fa-robot" aria-hidden="true"></i>
-            </a>
-            <ul class="nav-links" id="navLinks">
-                <li><a href="#home">Home</a></li>
-                <li><a href="#about">About</a></li>
-                <li><a href="#projects">Projects</a></li>
-                <li><a href="#experience">Experience</a></li>
-                <li><a href="#contact">Contact</a></li>
-            </ul>
-            <button class="mobile-menu" id="mobileMenu" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="navLinks">
-                <i class="fas fa-bars" aria-hidden="true"></i>
-            </button>
+    <meta name="twitter:title" content="Md. Aber Islam, AI/ML Engineer">
+    <meta
+      name="twitter:description"
+      content="AI/ML Engineer at Nybsys Inc in Dhaka, Bangladesh. Production AI agents, self-hosted LLM serving with vLLM, Bangla NLP, real-time voice AI and computer vision.">
+    <meta name="theme-color" content="#0c0e11">
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230c0e11'/%3E%3Cpath d='M9.5 23 16 9l6.5 14M12 18h8' fill='none' stroke='%23eceef1' stroke-width='2.4' stroke-linejoin='round' stroke-linecap='round'/%3E%3C/svg%3E">
+    <script>
+      document.documentElement.classList.add("js");
+      try {
+        if (localStorage.getItem("theme") === "light") {
+          document.documentElement.dataset.theme = "light";
+          document.querySelector('meta[name="theme-color"]').content =
+            "#ffffff";
+        }
+      } catch (error) {
+        // Storage is blocked. The default dark theme applies.
+      }
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&amp;display=swap">
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to main content</a>
+    <svg class="icon-sprite" aria-hidden="true" focusable="false">
+      <symbol id="i-sun" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="4" />
+        <path
+          d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"
+        />
+      </symbol>
+      <symbol id="i-moon" viewBox="0 0 24 24">
+        <path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z" />
+      </symbol>
+      <symbol id="i-menu" viewBox="0 0 24 24">
+        <path d="M4 8h16M4 16h16" />
+      </symbol>
+      <symbol id="i-close" viewBox="0 0 24 24">
+        <path d="m6 6 12 12M18 6 6 18" />
+      </symbol>
+      <symbol id="i-download" viewBox="0 0 24 24">
+        <path d="M12 4v11M7 10.5l5 5 5-5M5 20h14" />
+      </symbol>
+      <symbol id="i-copy" viewBox="0 0 24 24">
+        <rect x="8.5" y="8.5" width="12" height="12" rx="2" />
+        <path
+          d="M15.5 5.5v-.5a1.5 1.5 0 0 0-1.5-1.5H5A1.5 1.5 0 0 0 3.5 5v9A1.5 1.5 0 0 0 5 15.5h.5"
+        />
+      </symbol>
+      <symbol id="i-check" viewBox="0 0 24 24">
+        <path d="m5 12.5 4.5 4.5L19 7.5" />
+      </symbol>
+    </svg>
+
+    <header class="site-header" id="top">
+      <div class="container header-inner">
+        <a class="wordmark" href="#main">Md. Aber Islam</a>
+        <nav class="site-nav" id="siteNav" aria-label="Main navigation">
+          <ul class="nav-list">
+            <li><a href="#experience">Experience</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
         </nav>
+        <div class="header-actions">
+          <button
+            class="icon-button js-only"
+            id="themeToggle"
+            type="button"
+            aria-label="Switch to light theme"
+          >
+            <svg class="icon icon-sun" aria-hidden="true" focusable="false">
+              <use href="#i-sun" />
+            </svg>
+            <svg class="icon icon-moon" aria-hidden="true" focusable="false">
+              <use href="#i-moon" />
+            </svg>
+          </button>
+          <button
+            class="icon-button menu-toggle"
+            id="menuToggle"
+            type="button"
+            aria-label="Menu"
+            aria-expanded="false"
+            aria-controls="siteNav"
+          >
+            <svg class="icon icon-menu" aria-hidden="true" focusable="false">
+              <use href="#i-menu" />
+            </svg>
+            <svg class="icon icon-close" aria-hidden="true" focusable="false">
+              <use href="#i-close" />
+            </svg>
+          </button>
+        </div>
+      </div>
     </header>
 
-    <main>
-    <section class="hero" id="home" tabindex="-1">
-        <div class="hero-content">
-            <h1>Md. Aber Islam</h1>
-            <p>AI/ML Engineer</p>
-            <div class="cta-buttons">
-                <a href="#projects" class="btn">View Projects</a>
-                <a href="resume.pdf" class="btn" download>Download Resume</a>
-            </div>
+    <main id="main" tabindex="-1">
+      <section class="intro container" aria-labelledby="intro-title">
+        <h1 id="intro-title">Md. Aber Islam</h1>
+        <p class="role-line">
+          AI/ML Engineer, <span class="nowrap">Dhaka, Bangladesh</span>
+        </p>
+        <p class="bio">I build production AI agents and the <span class="nowrap">self-hosted</span> LLM serving behind them. My work also covers retrieval, <span class="nowrap">real-time</span> voice AI, computer vision, and Bangla NLP. I publish <span class="nowrap">open-source</span> tokenizers, embedding models, and <span class="nowrap">fine-tuned</span> LLM adapters.</p>
+        <div class="intro-actions">
+          <a class="button-primary" href="resume.pdf" download>
+            <svg class="icon" aria-hidden="true" focusable="false">
+              <use href="#i-download" />
+            </svg>
+            <span>Resume (PDF)</span>
+          </a>
+          <ul class="inline-links">
+            <li><a href="https://github.com/iamaber">GitHub</a></li>
+            <li><a href="https://huggingface.co/iamaber">Hugging Face</a></li>
+            <li>
+              <a href="https://www.linkedin.com/in/md-aber-islam">LinkedIn</a>
+            </li>
+            <li>
+              <a href="mailto:aber.islam.dev@gmail.com"
+                >aber.islam.dev@gmail.com</a
+              >
+            </li>
+          </ul>
         </div>
-    </section>
+      </section>
 
-    <section class="section" id="about" tabindex="-1">
-        <div class="container">
-            <h2 class="section-title fade-in">About Me</h2>
-            <div class="about-content fade-in">
-                <div class="about-text">
-                    <p>I'm an AI/ML Engineer at Nybsys Inc in Dhaka, Bangladesh. I build agentic systems for telecom network analysis and computer vision applications for garment-print inspection, from data pipelines to private model deployment.</p>
-                    <p>My experience spans Bangla speech and NLP, LLM fine-tuning, RAG systems, and production APIs. I also build open-source tools, including banglatok, a Bangla/Banglish tokenizer toolkit backed by a native Go engine.</p>
-                    <h3>Education</h3>
-                    <p><strong>BRAC University</strong><br>Bachelor of Science in Computer Science and Engineering<br>Jul 2020 – Jan 2025<br>Dhaka, Bangladesh</p>
-                </div>
-                <div class="skills-grid">
-                    <div class="skill-category">
-                        <h3>Languages</h3>
-                        <div class="skill-tags">
-                            <span class="skill-tag">Python</span>
-                            <span class="skill-tag">SQL</span>
-                            <span class="skill-tag">Go</span>
-                            <span class="skill-tag">JavaScript</span>
-                        </div>
-                    </div>
-                    <div class="skill-category">
-                        <h3>ML / NLP</h3>
-                        <div class="skill-tags">
-                            <span class="skill-tag">PyTorch</span>
-                            <span class="skill-tag">Hugging Face Transformers</span>
-                            <span class="skill-tag">PEFT/LoRA</span>
-                            <span class="skill-tag">scikit-learn</span>
-                            <span class="skill-tag">NumPy</span>
-                            <span class="skill-tag">Pandas</span>
-                            <span class="skill-tag">STT/TTS</span>
-                        </div>
-                    </div>
-                    <div class="skill-category">
-                        <h3>GenAI / RAG</h3>
-                        <div class="skill-tags">
-                            <span class="skill-tag">LLM fine-tuning</span>
-                            <span class="skill-tag">RAG</span>
-                            <span class="skill-tag">FAISS</span>
-                            <span class="skill-tag">LangChain</span>
-                            <span class="skill-tag">LangGraph</span>
-                            <span class="skill-tag">Qwen</span>
-                            <span class="skill-tag">MCP</span>
-                            <span class="skill-tag">FastMCP</span>
-                        </div>
-                    </div>
-                    <div class="skill-category">
-                        <h3>Computer Vision</h3>
-                        <div class="skill-tags">
-                            <span class="skill-tag">OpenCV</span>
-                            <span class="skill-tag">GStreamer</span>
-                            <span class="skill-tag">YOLO</span>
-                            <span class="skill-tag">Image processing</span>
-                            <span class="skill-tag">Defect detection</span>
-                        </div>
-                    </div>
-                    <div class="skill-category">
-                        <h3>Evaluation / Monitoring</h3>
-                        <div class="skill-tags">
-                            <span class="skill-tag">MLflow</span>
-                            <span class="skill-tag">Langfuse</span>
-                            <span class="skill-tag">Anomaly detection</span>
-                        </div>
-                    </div>
-                    <div class="skill-category">
-                        <h3>Backend / Infrastructure</h3>
-                        <div class="skill-tags">
-                            <span class="skill-tag">FastAPI</span>
-                            <span class="skill-tag">Pydantic</span>
-                            <span class="skill-tag">Docker</span>
-                            <span class="skill-tag">Kubernetes</span>
-                            <span class="skill-tag">Local LLM inference</span>
-                            <span class="skill-tag">Model serving</span>
-                        </div>
-                    </div>
-                    <div class="skill-category">
-                        <h3>Tools / UI</h3>
-                        <div class="skill-tags">
-                            <span class="skill-tag">Git</span>
-                            <span class="skill-tag">GitHub</span>
-                            <span class="skill-tag">Streamlit</span>
-                            <span class="skill-tag">Gradio</span>
-                            <span class="skill-tag">Next.js</span>
-                            <span class="skill-tag">TypeScript</span>
-                        </div>
-                    </div>
-                    <div class="skill-category">
-                        <h3>Domain</h3>
-                        <div class="skill-tags">
-                            <span class="skill-tag">RAN health, alarms and KPIs</span>
-                            <span class="skill-tag">Garment-print inspection</span>
-                            <span class="skill-tag">Bangla NLP</span>
-                        </div>
-                    </div>
-                </div>
+      <section
+        class="section container"
+        id="experience"
+        aria-labelledby="experience-title"
+      >
+        <h2 id="experience-title">Experience</h2>
+        <div class="section-body">
+          <article class="entry" id="nybsys">
+            <div class="entry-head">
+              <h3><a href="https://nybsys.com/">Nybsys Inc</a></h3>
+              <p class="role">AI/ML Engineer</p>
+              <p class="dates">
+                <time datetime="2026-04">Apr 2026</time> to Present
+              </p>
+              <p class="location">Dhaka, Bangladesh</p>
             </div>
+            <ul class="bullets">
+              <li>
+                Built the Qwen 3.5 ReAct agent loop and context-management
+                pipeline for Grameenphone's Radio Access Network (RAN)
+                assistant, correlating <strong>1&nbsp;TB/day</strong> of telecom
+                data across sites and cells to debug RAN issues and generate KPI
+                and performance reports.
+              </li>
+              <li>
+                Built <strong>3 to 4 custom FastMCP servers</strong> and typed
+                tools with Pydantic validation for telecom data analysis, adding
+                reusable agent workflows, lifecycle hooks, and observability
+                with Langfuse and Grafana.
+              </li>
+              <li>
+                Optimized self-hosted Kubernetes LLM serving for AWQ-quantized
+                Qwen 3.5 on NVIDIA L40S GPUs using vLLM, speculative decoding
+                (MTP), and prefix caching for
+                <strong>12 to 22 concurrent requests</strong>.
+              </li>
+              <li>
+                Built a T-shirt print inspection station with OpenCV, GStreamer,
+                YOLO, and an integrated VLM, classifying 11 print defect classes
+                at <strong>92% accuracy in under 4&nbsp;seconds</strong> per
+                garment.
+              </li>
+            </ul>
+          </article>
+
+          <article class="entry" id="strathwell">
+            <div class="entry-head">
+              <h3>Strathwell Inc</h3>
+              <p class="role">AI Engineer (Part-time Contract)</p>
+              <p class="dates">
+                <time datetime="2025-02">Feb 2025</time> to
+                <time datetime="2026-04">Apr 2026</time>
+              </p>
+              <p class="location">Remote</p>
+            </div>
+            <ul class="bullets">
+              <li>
+                Built human-in-the-loop AI event-planning workflows that tracked
+                organizer constraints, verified venue and vendor availability,
+                and generated plans after user confirmation.
+              </li>
+              <li>
+                Implemented budget-aware retrieval (RAG) over PostgreSQL
+                (pgvector) and LLM tools for marketplace search, matching venues
+                and vendors to event requirements.
+              </li>
+              <li>
+                Connected event plans to marketplace reservations and Stripe
+                payments via FastAPI and Pydantic booking endpoints for vendors
+                to accept or decline requests.
+              </li>
+            </ul>
+          </article>
+
+          <article class="entry" id="raco">
+            <div class="entry-head">
+              <h3><a href="https://racoai.io/">RACO AI</a></h3>
+              <p class="role">AI Engineer</p>
+              <p class="dates">
+                <time datetime="2025-10">Oct 2025</time> to
+                <time datetime="2026-03">Mar 2026</time>
+              </p>
+              <p class="location">Dhaka, Bangladesh</p>
+            </div>
+            <ul class="bullets">
+              <li>
+                Implemented an end-to-end streaming Bangla call-center voice
+                pipeline using Pipecat, WebSockets, and Silero VAD, connecting
+                speaker detection and recognition, streaming ASR, multi-turn LLM
+                context, and Bangla TTS at
+                <strong>1 to 2&nbsp;s latency</strong>.
+              </li>
+              <li>
+                Fine-tuned Llama 3.1 8B with LoRA and Unsloth on
+                <strong>30,568 Bangla conversational training samples</strong>
+                (38,210 total split across 2x T4 GPUs), lowering training loss
+                from <strong>1.67 to 0.579</strong> (best eval loss 0.5519) with
+                reproducible pipelines.
+              </li>
+            </ul>
+          </article>
+
+          <article class="entry" id="a2i">
+            <div class="entry-head">
+              <h3>
+                <a href="https://a2i.gov.bd/"
+                  >Aspire to Innovate (a2i) Program</a
+                >
+              </h3>
+              <p class="role">Machine Learning Intern</p>
+              <p class="dates">
+                <time datetime="2024-06">Jun 2024</time> to
+                <time datetime="2024-12">Dec 2024</time>
+              </p>
+              <p class="location">Dhaka, Bangladesh</p>
+            </div>
+            <ul class="bullets">
+              <li>
+                Analyzed Bangladesh's national 333 helpline records across
+                districts, identifying that
+                <strong>56% of analyzed calls</strong> were unrelated queries,
+                disconnected calls, or prank calls, and applied anomaly
+                detection to flag unusual call patterns.
+              </li>
+              <li>
+                Developed web scrapers and collection pipelines to build
+                large-scale Bangla NLP text corpora.
+              </li>
+            </ul>
+          </article>
         </div>
-    </section>
+      </section>
 
-    <section class="section" id="projects" tabindex="-1">
-        <div class="container">
-            <h2 class="section-title fade-in">Featured Projects</h2>
-            <div class="projects-grid">
-                <div class="project-card fade-in">
-                    <div class="project-header">
-                        <h3 class="project-title">banglatok — Bangla/Banglish Tokenizers</h3>
-                        <p class="project-description">
-                            Published a typed Python tokenizer backed by a native Go Unigram/BPE engine for Bangla, English, and Banglish, with zero Python runtime dependencies. Built and published an audited v2 corpus with 3,047,265 unique records and 720M normalized characters—5.4× the v1 record count—with source provenance, deterministic deduplication, and leakage gates. Benchmarked native BPE and SentencePiece on frozen and unseen user-style reviews; retained the current models when v2 improved formal text but regressed Banglish.
-                        </p>
-                    </div>
-                    <div class="project-tech">
-                        <span class="tech-tag">Go</span>
-                        <span class="tech-tag">Python</span>
-                        <span class="tech-tag">Unigram / BPE</span>
-                        <span class="tech-tag">Bangla NLP</span>
-                        <span class="tech-tag">Hugging Face</span>
-                    </div>
-                    <div class="project-links">
-                        <a href="https://github.com/iamaber/banglatok" class="project-link">
-                            <i class="fab fa-github" aria-hidden="true"></i> Code
-                        </a>
-                        <a href="https://pypi.org/project/banglatok/" class="project-link">
-                            <i class="fas fa-box" aria-hidden="true"></i> PyPI
-                        </a>
-                        <a href="https://huggingface.co/iamaber/banglatok-bn-bpe-58k" class="project-link">
-                            <i class="fas fa-external-link-alt" aria-hidden="true"></i> Model
-                        </a>
-                        <a href="https://huggingface.co/datasets/iamaber/banglatok-training-corpus" class="project-link">
-                            <i class="fas fa-database" aria-hidden="true"></i> Dataset
-                        </a>
-                        <a href="https://github.com/iamaber/banglatok/blob/main/research/reports/CORPUS_V2_RESULTS.md" class="project-link">
-                            <i class="fas fa-file-alt" aria-hidden="true"></i> Results
-                        </a>
-                    </div>
-                </div>
+      <section
+        class="section container"
+        id="projects"
+        aria-labelledby="projects-title"
+      >
+        <h2 id="projects-title">Selected projects</h2>
+        <div class="section-body">
+          <article class="project" id="banglatok">
+            <h3>Banglatok and banglatok-embed</h3>
+            <p class="project-sub">
+              Bangla, Banglish and English tokenizers and dense retrieval
+              embeddings
+            </p>
+            <p class="project-desc">
+              A typed Python API over a zero-dependency Go BPE and Unigram
+              engine, trained on 563,476 Bangla, English and Banglish records.
+              Prebuilt multi-platform wheels ship through GitHub Actions CI/CD.
+              The paired banglatok-embed-base model handles native and romanized
+              Bengali retrieval with 107M parameters in 427&nbsp;MB, 5.3x
+              smaller than BGE-M3.
+            </p>
+            <p class="install-line">
+              <code>pip install banglatok</code>
+              <button
+                class="text-button js-only"
+                type="button"
+                data-copy="pip install banglatok"
+                data-copy-done="Install command copied"
+                aria-label="Copy pip install banglatok"
+              >
+                <svg
+                  class="icon icon-sm icon-copy"
+                  aria-hidden="true"
+                  focusable="false"
+                >
+                  <use href="#i-copy" />
+                </svg>
+                <svg
+                  class="icon icon-sm icon-check"
+                  aria-hidden="true"
+                  focusable="false"
+                >
+                  <use href="#i-check" />
+                </svg>
+                <span data-copy-label>Copy</span>
+              </button>
+            </p>
+            <dl class="specs">
+              <div class="spec">
+                <dt>22%</dt>
+                <dd>
+                  fewer tokens than GPT-4o's tokenizer on 10,000 unseen product
+                  reviews
+                </dd>
+              </div>
+              <div class="spec">
+                <dt>1.9 to 2.4x</dt>
+                <dd>
+                  faster single-thread CPU encoding than SentencePiece Unigram,
+                  on x86_64 and ARM
+                </dd>
+              </div>
+              <div class="spec">
+                <dt>0.774 vs 0.387</dt>
+                <dd>nDCG@10 on zero-shot romanized Bengali, against BGE-M3</dd>
+              </div>
+              <div class="spec">
+                <dt>0.833</dt>
+                <dd>nDCG@10 on native Bangla dense retrieval</dd>
+              </div>
+            </dl>
+            <p class="stack">
+              Go, Python, BPE and Unigram, PyTorch, GitHub Actions
+            </p>
+            <ul class="project-links">
+              <li>
+                <a href="https://github.com/iamaber/banglatok"
+                  >Tokenizer code</a
+                >
+              </li>
+              <li>
+                <a href="https://github.com/iamaber/banglatok-embed"
+                  >Embeddings code</a
+                >
+              </li>
+              <li><a href="https://pypi.org/project/banglatok/">PyPI</a></li>
+              <li>
+                <a href="https://huggingface.co/iamaber/banglatok-embed-base"
+                  >Model</a
+                >
+              </li>
+              <li>
+                <a
+                  href="https://huggingface.co/spaces/iamaber/banglatok-playground"
+                  >Playground</a
+                >
+              </li>
+              <li><a href="https://iamaber.github.io/banglatok/">Docs</a></li>
+            </ul>
+          </article>
 
-                <div class="project-card fade-in">
-                    <div class="project-header">
-                        <h3 class="project-title">Medical Guideline RAG System</h3>
-                        <p class="project-description">
-                            An AI-assisted medical consultation system providing evidence-based medication guidance using RAG architecture with drug interaction analysis across 33 medical domains. Indexed 5,683 PubMed and WHO guideline records with FAISS and sentence-transformers for semantic retrieval, with a multi-provider LLM backend.
-                        </p>
-                    </div>
-                    <div class="project-tech">
-                        <span class="tech-tag">FastAPI</span>
-                        <span class="tech-tag">FAISS</span>
-                        <span class="tech-tag">sentence-transformers</span>
-                        <span class="tech-tag">Next.js 15 / TypeScript</span>
-                        <span class="tech-tag">NetworkX</span>
-                        <span class="tech-tag">Streamlit</span>
-                    </div>
-                    <div class="project-links">
-                        <a href="https://github.com/iamaber/medical-guideline-rag" class="project-link">
-                            <i class="fab fa-github" aria-hidden="true"></i> Code
-                        </a>
-                        <a href="https://huggingface.co/spaces/iamaber/medical-guideline-rag" class="project-link">
-                            <i class="fas fa-external-link-alt" aria-hidden="true"></i> Live Demo
-                        </a>
-                    </div>
-                </div>
+          <article class="project" id="pubmedqa">
+            <h3>PubMedQA LoRA+ fine-tuning</h3>
+            <p class="project-sub">
+              Biomedical question-answering adapters for Mistral-7B and
+              Qwen3.8-27B
+            </p>
+            <p class="project-desc">
+              Fine-tuned and published LoRA+ adapters on 744 class-balanced
+              PubMedQA training examples. Selected checkpoints by validation
+              macro-F1 and reported paired bootstrap 95% confidence intervals
+              against the zero-shot base models.
+            </p>
+            <table class="results">
+              <caption class="visually-hidden">
+                PubMedQA results on the official 500-question test set
+              </caption>
+              <thead>
+                <tr>
+                  <th scope="col">500-question test set</th>
+                  <th scope="col">Zero-shot</th>
+                  <th scope="col">LoRA+</th>
+                  <th scope="col">Change</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row"><span class="nowrap">Mistral-7B</span> <span class="nowrap">accuracy</span></th>
+                  <td>66.0%</td>
+                  <td>72.8%</td>
+                  <td>+6.8 pp</td>
+                </tr>
+                <tr>
+                  <th scope="row"><span class="nowrap">Qwen3.8-27B</span> <span class="nowrap">accuracy</span></th>
+                  <td>77.2%</td>
+                  <td>79.0%</td>
+                  <td>+1.8 pp</td>
+                </tr>
+                <tr>
+                  <th scope="row"><span class="nowrap">Qwen3.8-27B</span> <span class="nowrap">macro-F1</span></th>
+                  <td>0.592</td>
+                  <td>0.645</td>
+                  <td>+0.053</td>
+                </tr>
+              </tbody>
+            </table>
+            <p class="stack">
+              PyTorch, Transformers, LoRA+, paired bootstrap evaluation
+            </p>
+            <ul class="project-links">
+              <li>
+                <a
+                  href="https://github.com/iamaber/mistral-7b-instruct-finetune"
+                  >Code<span class="visually-hidden">
+                    for PubMedQA LoRA+ fine-tuning</span
+                  ></a
+                >
+              </li>
+              <li>
+                <a
+                  href="https://huggingface.co/iamaber/mistral-7b-pubmedqa-loraplus"
+                  >Mistral-7B adapter</a
+                >
+              </li>
+              <li>
+                <a
+                  href="https://huggingface.co/iamaber/qwen3.8-27b-pubmedqa-loraplus"
+                  >Qwen3.8-27B adapter</a
+                >
+              </li>
+            </ul>
+          </article>
 
-                <div class="project-card fade-in">
-                    <div class="project-header">
-                        <h3 class="project-title">Mistral-7B Fine-tuning for Medical QA</h3>
-                        <p class="project-description">
-                            Fine-tuned Mistral-7B-Instruct on PubMedQA with PEFT/LoRA, achieving 73.0% accuracy while training 0.58% of model parameters (41.9M of 7.3B). Built PubMedQA and MMLU evaluation pipelines and used bfloat16 mixed-precision training, reducing training time by 40% while achieving a 70.23% F1 score.
-                        </p>
-                    </div>
-                    <div class="project-tech">
-                        <span class="tech-tag">Mistral-7B</span>
-                        <span class="tech-tag">PEFT / LoRA</span>
-                        <span class="tech-tag">PubMedQA</span>
-                        <span class="tech-tag">MMLU</span>
-                        <span class="tech-tag">bfloat16</span>
-                    </div>
-                    <div class="project-links">
-                        <a href="https://github.com/iamaber/mistral-7b-instruct-finetune" class="project-link">
-                            <i class="fab fa-github" aria-hidden="true"></i> Code
-                        </a>
-                    </div>
-                </div>
+          <article class="project" id="ttsbench">
+            <h3>ttsbench</h3>
+            <p class="project-sub">
+              Reproducible Bangla and English speech benchmark and web UI
+            </p>
+            <p class="project-desc">
+              Compares Piper, Kokoro 82M, MMS-TTS, NeMo, and Edge TTS. Each cold
+              start runs in a fresh subprocess to measure latency, real-time
+              factor, peak memory, and ASR-based round-trip error. Piper came
+              out as the strongest offline Bangla voice.
+            </p>
+            <dl class="specs">
+              <div class="spec">
+                <dt>51 ms</dt>
+                <dd>Piper median Bangla sentence latency on CPU</dd>
+              </div>
+              <div class="spec">
+                <dt>3.9%</dt>
+                <dd>Piper Bangla round-trip ASR character error rate</dd>
+              </div>
+            </dl>
+            <p class="stack">Piper, Kokoro, MMS-TTS, NeMo, Edge TTS, Python</p>
+            <ul class="project-links">
+              <li>
+                <a href="https://github.com/iamaber/tts-experiment-compare"
+                  >Code<span class="visually-hidden"> for ttsbench</span></a
+                >
+              </li>
+            </ul>
+          </article>
 
-                <div class="project-card fade-in">
-                    <div class="project-header">
-                        <h3 class="project-title">Real-time Face Mask Detection</h3>
-                        <p class="project-description">
-                            A computer vision system detecting face masks in real-time video streams with 96% accuracy using PyTorch and MobileNetV3 architecture. Supports multiple input types including live camera feeds.
-                        </p>
-                    </div>
-                    <div class="project-tech">
-                        <span class="tech-tag">PyTorch</span>
-                        <span class="tech-tag">MobileNetV3</span>
-                        <span class="tech-tag">Computer Vision</span>
-                        <span class="tech-tag">Gradio</span>
-                    </div>
-                    <div class="project-links">
-                        <a href="https://github.com/iamaber/real-time-face-mask-detection" class="project-link">
-                            <i class="fab fa-github" aria-hidden="true"></i> Code
-                        </a>
-                        <a href="https://huggingface.co/spaces/iamaber/face-mask-detector" class="project-link">
-                            <i class="fas fa-external-link-alt" aria-hidden="true"></i> Live Demo
-                        </a>
-                    </div>
-                </div>
+          <article class="project" id="medical-rag">
+            <h3>Medical Guideline RAG System</h3>
+            <p class="project-sub">
+              Educational medication Q&amp;A grounded in PubMed and WHO sources
+            </p>
+            <p class="project-desc">
+              A FastAPI and Pydantic AI backend that grounds medication answers
+              in linked PubMed citations, with automatic model fallback, rate
+              limiting, and 24-hour response caching. It reads MedEx through the
+              Jina AI Reader API to map Bangladeshi drug brands to generic names
+              and attach drug monographs.
+            </p>
+            <dl class="specs">
+              <div class="spec">
+                <dt>12,465</dt>
+                <dd>records indexed in FAISS</dd>
+              </div>
+              <div class="spec">
+                <dt>4,461</dt>
+                <dd>PubMed articles indexed</dd>
+              </div>
+              <div class="spec">
+                <dt>8</dt>
+                <dd>WHO guidelines indexed</dd>
+              </div>
+              <div class="spec">
+                <dt>22,974</dt>
+                <dd>Bangladeshi drug brands mapped to generic names</dd>
+              </div>
+            </dl>
+            <p class="stack">
+              FastAPI, Pydantic AI, FAISS, Sentence Transformers, Jina AI Reader
+            </p>
+            <ul class="project-links">
+              <li>
+                <a href="https://github.com/iamaber/medical-guideline-rag"
+                  >Code<span class="visually-hidden">
+                    for Medical Guideline RAG System</span
+                  ></a
+                >
+              </li>
+              <li>
+                <a
+                  href="https://huggingface.co/spaces/iamaber/medical-guideline-rag"
+                  >Live demo<span class="visually-hidden">
+                    of Medical Guideline RAG System</span
+                  ></a
+                >
+              </li>
+            </ul>
+          </article>
 
-                <div class="project-card fade-in">
-                    <div class="project-header">
-                        <h3 class="project-title">Real-time News Sentiment Dashboard</h3>
-                        <p class="project-description">
-                            A real-time dashboard monitoring news headlines with instant sentiment classification. Processes 100+ headlines per minute with 96% accuracy using Hugging Face Transformers and FastAPI.
-                        </p>
-                    </div>
-                    <div class="project-tech">
-                        <span class="tech-tag">HuggingFace</span>
-                        <span class="tech-tag">FastAPI</span>
-                        <span class="tech-tag">NLP</span>
-                        <span class="tech-tag">RSS Feeds</span>
-                    </div>
-                    <div class="project-links">
-                        <a href="https://github.com/iamaber/realtime-news-sentiment" class="project-link">
-                            <i class="fab fa-github" aria-hidden="true"></i> Code
-                        </a>
-                        <a href="https://huggingface.co/spaces/iamaber/Real-time-News-Sentiment-Analysis" class="project-link">
-                            <i class="fas fa-external-link-alt" aria-hidden="true"></i> Live Demo
-                        </a>
-                    </div>
-                </div>
-
-                <div class="project-card fade-in">
-                    <div class="project-header">
-                        <h3 class="project-title">AutoML AI Assistant Usage Prediction</h3>
-                        <p class="project-description">
-                            An automated ML system predicting students' AI assistant usage patterns using PyCaret. Processed 10,000+ interaction records with 90% prediction accuracy, reducing ML workflow time significantly.
-                        </p>
-                    </div>
-                    <div class="project-tech">
-                        <span class="tech-tag">PyCaret</span>
-                        <span class="tech-tag">AutoML</span>
-                        <span class="tech-tag">Data Science</span>
-                        <span class="tech-tag">Educational AI</span>
-                    </div>
-                    <div class="project-links">
-                        <a href="https://github.com/iamaber/AutoML_AI-Assistant-Usage-in-Student-Life" class="project-link">
-                            <i class="fab fa-github" aria-hidden="true"></i> Code
-                        </a>
-                        <a href="https://huggingface.co/spaces/iamaber/AI-Assistant-Usage-Student-AutoML" class="project-link">
-                            <i class="fas fa-external-link-alt" aria-hidden="true"></i> Live Demo
-                        </a>
-                    </div>
-                </div>
-            </div>
+          <div class="more-block">
+            <h3>More open source</h3>
+            <ul class="more-list">
+              <li>
+                <h4>Global News Sentiment</h4>
+                <p>
+                  Global RSS news sentiment dashboard and API with regional
+                  trends, topics, alerts and stories.
+                </p>
+                <span class="more-links">
+                  <a href="https://github.com/iamaber/global-news-sentiment"
+                    >Code<span class="visually-hidden">
+                      for Global News Sentiment</span
+                    ></a
+                  >
+                  <a
+                    href="https://huggingface.co/spaces/iamaber/global-news-sentiment"
+                    >Demo<span class="visually-hidden">
+                      of Global News Sentiment</span
+                    ></a
+                  >
+                </span>
+              </li>
+              <li>
+                <h4>Image Analysis &amp; Visual Q&amp;A</h4>
+                <p>
+                  YOLO object detection and grounded visual Q&amp;A with
+                  FastAPI, Pydantic AI and Groq.
+                </p>
+                <span class="more-links">
+                  <a href="https://github.com/iamaber/image-analysis-and-qa"
+                    >Code<span class="visually-hidden">
+                      for Image Analysis &amp; Visual Q&amp;A</span
+                    ></a
+                  >
+                  <a
+                    href="https://huggingface.co/spaces/iamaber/image-analysis-and-qa-rag"
+                    >Demo<span class="visually-hidden">
+                      of Image Analysis &amp; Visual Q&amp;A</span
+                    ></a
+                  >
+                </span>
+              </li>
+              <li>
+                <h4>Financial Policy RAG</h4>
+                <p>
+                  Retrieval-augmented chatbot for financial policy documents.
+                </p>
+                <span class="more-links">
+                  <a href="https://github.com/iamaber/financial-policy-rag"
+                    >Code<span class="visually-hidden">
+                      for Financial Policy RAG</span
+                    ></a
+                  >
+                  <a
+                    href="https://huggingface.co/spaces/iamaber/financial-policy-rag"
+                    >Demo<span class="visually-hidden">
+                      of Financial Policy RAG</span
+                    ></a
+                  >
+                </span>
+              </li>
+              <li>
+                <h4>Bangla News Scraper</h4>
+                <p>
+                  Scrapers that collect text corpora from Bangladeshi news
+                  websites.
+                </p>
+                <span class="more-links">
+                  <a href="https://github.com/iamaber/bangla-news-scraper"
+                    >Code<span class="visually-hidden">
+                      for Bangla News Scraper</span
+                    ></a
+                  >
+                </span>
+              </li>
+            </ul>
+          </div>
         </div>
-    </section>
+      </section>
 
-    <section class="section" id="experience" tabindex="-1">
-        <div class="container">
-            <h2 class="section-title fade-in">Experience</h2>
-            <div class="experience-item fade-in">
-                <div class="experience-header">
-                    <h3 class="experience-title">AI/ML Engineer</h3>
-                    <div class="experience-company">Nybsys Inc</div>
-                    <div class="experience-duration">Apr 2026 – Present | Dhaka, Bangladesh</div>
-                </div>
-                <div class="experience-description">
-                    <ul>
-                        <li>Developed agentic systems for Grameenphone RAN engineers as an embedded Nybsys resource, analyzing telecom data to support network-health assessment, alarm investigation, and KPI analysis.</li>
-                        <li>Built Qwen agent workflows with LangChain, LangGraph, anomaly detection, custom MCP tools via FastMCP, and Langfuse observability; deployed private LLM inference services on Kubernetes.</li>
-                        <li>Developed a quality-control station for T-shirt print inspection, combining image processing and anomaly detection with OpenCV, GStreamer, and YOLO; used MLflow for experiment tracking.</li>
-                    </ul>
-                </div>
-            </div>
-            <div class="experience-item fade-in">
-                <div class="experience-header">
-                    <h3 class="experience-title">AI Engineer</h3>
-                    <div class="experience-company">RACO AI</div>
-                    <div class="experience-duration">Dec 2025 – Apr 2026 | Dhaka, Bangladesh</div>
-                </div>
-                <div class="experience-description">
-                    <ul>
-                        <li>Built an end-to-end call-system pipeline integrating automatic speech recognition (ASR) and text-to-speech (TTS), with a focus on Bangla speech models and noise reduction.</li>
-                        <li>Fine-tuned LLMs and built ML pipelines for training, evaluation, and deployment, integrating Bangla ASR/TTS models and optimizing inference workflows.</li>
-                        <li>Built a social-media automation engine supporting posting and messaging workflows across LinkedIn, Twitter/X, Facebook, and Messenger.</li>
-                    </ul>
-                </div>
-            </div>
-            <div class="experience-item fade-in">
-                <div class="experience-header">
-                    <h3 class="experience-title">AI Developer</h3>
-                    <div class="experience-company">Join Venture AI</div>
-                    <div class="experience-duration">Oct 2025 – Dec 2025 | Dhaka, Bangladesh</div>
-                </div>
-                <div class="experience-description">
-                    <ul>
-                        <li>Delivered RAG systems and agent workflows for multiple startup products, automating business processes and reducing manual work by 60%.</li>
-                        <li>Built production APIs and NLP pipelines using FastAPI, vector search, LangChain, and Hugging Face Transformers.</li>
-                        <li>Implemented testing and monitoring for deployed AI features, maintaining 99% uptime.</li>
-                    </ul>
-                </div>
-            </div>
-            <div class="experience-item fade-in">
-                <div class="experience-header">
-                    <h3 class="experience-title">Machine Learning Intern</h3>
-                    <div class="experience-company">Aspire to Innovate (a2i) Program</div>
-                    <div class="experience-duration">Jun 2024 – Dec 2024 | Dhaka, Bangladesh</div>
-                </div>
-                <div class="experience-description">
-                    <ul>
-                        <li>Built Bangla text-classification pipelines achieving 92% accuracy and developed web scrapers for large-scale Bangla NLP corpus collection.</li>
-                        <li>Automated data preprocessing workflows, reducing processing time by 50%.</li>
-                        <li>Processed 100,000+ public-service records and implemented ML models to support evidence-based policy analysis.</li>
-                    </ul>
-                </div>
-            </div>
+      <section
+        class="section container"
+        id="skills"
+        aria-labelledby="skills-title"
+      >
+        <h2 id="skills-title">Skills</h2>
+        <dl class="section-body">
+          <div class="skill-row">
+            <dt>Languages</dt>
+            <dd>Python, Go, SQL</dd>
+          </div>
+          <div class="skill-row">
+            <dt>Agents &amp; Retrieval</dt>
+            <dd>
+              LangGraph, LangChain, MCP, FastMCP, RAG, PostgreSQL (pgvector),
+              FAISS, Pydantic
+            </dd>
+          </div>
+          <div class="skill-row">
+            <dt>LLM Serving &amp; Infra</dt>
+            <dd>
+              vLLM, AWQ, speculative decoding, Kubernetes, Docker, FastAPI,
+              GitHub Actions (CI/CD)
+            </dd>
+          </div>
+          <div class="skill-row">
+            <dt>ML, NLP &amp; Observability</dt>
+            <dd>
+              PyTorch, Transformers, LoRA/LoRA+, Unsloth, Langfuse, Grafana,
+              MLflow
+            </dd>
+          </div>
+          <div class="skill-row">
+            <dt>Voice AI</dt>
+            <dd>
+              Pipecat, WebSockets, streaming ASR, text-to-speech (TTS), VAD,
+              speaker recognition
+            </dd>
+          </div>
+          <div class="skill-row">
+            <dt>Computer Vision</dt>
+            <dd>Vision-language models (VLMs), OpenCV, YOLO, GStreamer</dd>
+          </div>
+        </dl>
+      </section>
+
+      <section
+        class="section container"
+        id="education"
+        aria-labelledby="education-title"
+        data-nav="skills"
+      >
+        <h2 id="education-title">Education</h2>
+        <div class="section-body">
+          <div class="entry-head">
+            <h3>BRAC University</h3>
+            <p class="role">
+              Bachelor of Science in Computer Science and Engineering
+            </p>
+            <p class="dates">
+              <time datetime="2020-07">Jul 2020</time> to
+              <time datetime="2025-01">Jan 2025</time>
+            </p>
+            <p class="location">Dhaka, Bangladesh</p>
+          </div>
         </div>
-    </section>
+      </section>
 
-    <section class="section" id="contact" tabindex="-1">
-        <div class="container">
-            <h2 class="section-title fade-in">Get In Touch</h2>
-            <div class="contact-content fade-in">
-                <p>I'm always interested in discussing new opportunities, collaborations, or just chatting about AI/ML. Feel free to reach out!</p>
-                <div class="contact-links">
-                    <a href="mailto:aber.islam.dev@gmail.com" class="contact-link">
-                        <i class="fas fa-envelope" aria-hidden="true"></i>
-                        <span>aber.islam.dev@gmail.com</span>
-                    </a>
-                    <a href="https://www.linkedin.com/in/md-aber-islam" class="contact-link">
-                        <i class="fab fa-linkedin" aria-hidden="true"></i>
-                        LinkedIn
-                    </a>
-                    <a href="https://github.com/iamaber" class="contact-link">
-                        <i class="fab fa-github" aria-hidden="true"></i>
-                        GitHub
-                    </a>
-                </div>
-            </div>
+      <section
+        class="section container"
+        id="contact"
+        aria-labelledby="contact-title"
+      >
+        <h2 id="contact-title">Contact</h2>
+        <div class="section-body">
+          <p>Open to AI/ML engineering roles in Dhaka or remote.</p>
+          <p class="contact-row">
+            <a class="contact-email" href="mailto:aber.islam.dev@gmail.com"
+              >aber.islam.dev@gmail.com</a
+            >
+            <button
+              class="text-button js-only"
+              type="button"
+              data-copy="aber.islam.dev@gmail.com"
+              data-copy-done="Email address copied"
+            >
+              <svg
+                class="icon icon-sm icon-copy"
+                aria-hidden="true"
+                focusable="false"
+              >
+                <use href="#i-copy" />
+              </svg>
+              <svg
+                class="icon icon-sm icon-check"
+                aria-hidden="true"
+                focusable="false"
+              >
+                <use href="#i-check" />
+              </svg>
+              <span data-copy-label>Copy email</span>
+            </button>
+          </p>
+          <ul class="inline-links">
+            <li><a href="https://github.com/iamaber">GitHub</a></li>
+            <li><a href="https://huggingface.co/iamaber">Hugging Face</a></li>
+            <li>
+              <a href="https://www.linkedin.com/in/md-aber-islam">LinkedIn</a>
+            </li>
+            <li><a href="resume.pdf" download>Download resume (PDF)</a></li>
+          </ul>
         </div>
-    </section>
-
+      </section>
     </main>
 
-    <footer>
-        <div class="container">
-            <p>&copy; 2026 Md. Aber Islam.</p>
-        </div>
+    <footer class="site-footer container">
+      <p>&copy; 2026 Md. Aber Islam</p>
+      <a href="#top">Back to top</a>
     </footer>
 
+    <p
+      class="visually-hidden"
+      id="liveStatus"
+      role="status"
+      aria-live="polite"
+    ></p>
+
     <script>
-        const mobileMenu = document.getElementById('mobileMenu');
-        const navLinks = document.getElementById('navLinks');
-        const menuIcon = mobileMenu.querySelector('i');
+      const root = document.documentElement;
+      const themeToggle = document.getElementById("themeToggle");
+      const themeColor = document.querySelector('meta[name="theme-color"]');
 
-        function setMenuOpen(open) {
-            navLinks.classList.toggle('active', open);
-            mobileMenu.setAttribute('aria-expanded', String(open));
-            mobileMenu.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
-            menuIcon.classList.toggle('fa-bars', !open);
-            menuIcon.classList.toggle('fa-times', open);
+      function applyTheme(theme) {
+        root.dataset.theme = theme;
+        themeColor.content = theme === "light" ? "#ffffff" : "#0c0e11";
+        themeToggle.setAttribute(
+          "aria-label",
+          theme === "light" ? "Switch to dark theme" : "Switch to light theme",
+        );
+      }
+
+      applyTheme(root.dataset.theme === "light" ? "light" : "dark");
+
+      themeToggle.addEventListener("click", function () {
+        const next = root.dataset.theme === "light" ? "dark" : "light";
+        applyTheme(next);
+        try {
+          localStorage.setItem("theme", next);
+        } catch (error) {
+          // Storage is blocked. Choice persists until the tab closes.
         }
+      });
 
-        mobileMenu.addEventListener('click', function () {
-            setMenuOpen(mobileMenu.getAttribute('aria-expanded') !== 'true');
+      const menuToggle = document.getElementById("menuToggle");
+      const siteNav = document.getElementById("siteNav");
+
+      function setMenuOpen(open) {
+        siteNav.classList.toggle("is-open", open);
+        menuToggle.setAttribute("aria-expanded", String(open));
+      }
+
+      menuToggle.addEventListener("click", function () {
+        setMenuOpen(menuToggle.getAttribute("aria-expanded") !== "true");
+      });
+
+      document.addEventListener("click", function (event) {
+        if (
+          event.target.closest("#siteNav a") ||
+          !event.target.closest(".site-header")
+        ) {
+          setMenuOpen(false);
+        }
+      });
+
+      document.addEventListener("keydown", function (event) {
+        if (
+          event.key === "Escape" &&
+          menuToggle.getAttribute("aria-expanded") === "true"
+        ) {
+          setMenuOpen(false);
+          menuToggle.focus();
+        }
+      });
+
+      const sections = document.querySelectorAll("main > section[id]");
+      const navLinks = siteNav.querySelectorAll("a");
+      // A clicked section near the page end cannot scroll to the top, so it stays current until the reader scrolls.
+      let pinned = "";
+
+      function syncCurrentNav() {
+        const remaining =
+          root.scrollHeight - window.innerHeight - window.scrollY;
+        const base = window.innerHeight * 0.3;
+        // Near the end the reading line slides down, so the last short sections each get a turn.
+        const line = base + Math.max(0, window.innerHeight - base - remaining);
+        let current = "";
+        sections.forEach(function (section) {
+          if (section.getBoundingClientRect().top <= line) {
+            current = section.dataset.nav || section.id;
+          }
         });
-
-        document.addEventListener('keydown', function (event) {
-            if (event.key === 'Escape' && mobileMenu.getAttribute('aria-expanded') === 'true') {
-                setMenuOpen(false);
-                mobileMenu.focus();
-            }
+        current = pinned || current;
+        navLinks.forEach(function (link) {
+          if (link.hash === "#" + current) {
+            link.setAttribute("aria-current", "location");
+          } else {
+            link.removeAttribute("aria-current");
+          }
         });
+      }
 
-        document.querySelectorAll('a[href^="#"]').forEach(function (anchor) {
-            anchor.addEventListener('click', function () {
-                setMenuOpen(false);
-                const target = document.getElementById(anchor.hash.slice(1));
-                if (target) {
-                    target.focus({ preventScroll: true });
-                }
-            });
+      navLinks.forEach(function (link) {
+        link.addEventListener("click", function () {
+          pinned = link.hash.slice(1);
+          syncCurrentNav();
         });
+      });
 
-        const mobileQuery = window.matchMedia('(max-width: 768px)');
-        function onMobileQueryChange() {
-            setMenuOpen(false);
-        }
-        if (typeof mobileQuery.addEventListener === 'function') {
-            mobileQuery.addEventListener('change', onMobileQueryChange);
-        } else if (typeof mobileQuery.addListener === 'function') {
-            mobileQuery.addListener(onMobileQueryChange);
-        }
+      ["wheel", "touchstart", "pointerdown", "keydown"].forEach(
+        function (type) {
+          window.addEventListener(
+            type,
+            function (event) {
+              if (!(
+                event.target instanceof Element &&
+                event.target.closest("#siteNav")
+              )) {
+                pinned = "";
+              }
+            },
+            { passive: true },
+          );
+        },
+      );
 
-        mobileMenu.closest('header').classList.add('navigation-ready');
+      window.addEventListener("scroll", syncCurrentNav, { passive: true });
+      window.addEventListener("resize", syncCurrentNav);
+      window.addEventListener("load", syncCurrentNav);
+      syncCurrentNav();
 
-        // Content stays visible without JavaScript or when reduced motion is requested.
-        if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
-            const observer = new IntersectionObserver(function (entries) {
-                entries.forEach(function (entry) {
-                    if (entry.isIntersecting) {
-                        entry.target.classList.add('visible');
-                        observer.unobserve(entry.target);
-                    }
-                });
-            });
+      const liveStatus = document.getElementById("liveStatus");
+      document.querySelectorAll("[data-copy]").forEach(function (button) {
+        const label = button.querySelector("[data-copy-label]");
+        const initialText = label.textContent;
+        let timer;
 
-            document.querySelectorAll('.fade-in').forEach(function (element) {
-                element.classList.add('animate-on-scroll');
-                observer.observe(element);
-            });
-        }
-
-        const sections = document.querySelectorAll('section');
-        const navItems = navLinks.querySelectorAll('a');
-
-        function updateActiveNavigation() {
-            let current = '';
-            const atBottom = Math.ceil(window.scrollY + window.innerHeight) >= document.documentElement.scrollHeight - 2;
-
-            if (atBottom) {
-                current = sections[sections.length - 1].getAttribute('id');
-            } else {
-                sections.forEach(function (section) {
-                    const sectionTop = section.offsetTop - 100;
-                    const sectionHeight = section.clientHeight;
-                    if (scrollY >= sectionTop && scrollY < sectionTop + sectionHeight) {
-                        current = section.getAttribute('id');
-                    }
-                });
-            }
-
-            navItems.forEach(function (item) {
-                const active = item.hash.slice(1) === current;
-                item.classList.toggle('active', active);
-                if (active) {
-                    item.setAttribute('aria-current', 'location');
-                } else {
-                    item.removeAttribute('aria-current');
-                }
-            });
+        if (!navigator.clipboard) {
+          button.hidden = true;
+          return;
         }
 
-        window.addEventListener('scroll', updateActiveNavigation, { passive: true });
-        updateActiveNavigation();
+        function report(text, announcement, copied) {
+          clearTimeout(timer);
+          button.classList.toggle("is-copied", copied);
+          label.textContent = text;
+          liveStatus.textContent = announcement;
+          timer = setTimeout(function () {
+            button.classList.remove("is-copied");
+            label.textContent = initialText;
+            liveStatus.textContent = "";
+          }, 2000);
+        }
+
+        button.addEventListener("click", function () {
+          navigator.clipboard.writeText(button.dataset.copy).then(
+            function () {
+              report("Copied", button.dataset.copyDone, true);
+            },
+            function () {
+              report("Copy failed", "Copy failed", false);
+            },
+          );
+        });
+      });
     </script>
-</body>
+  </body>
 </html>

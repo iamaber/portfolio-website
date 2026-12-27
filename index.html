@@ -175,10 +175,10 @@
                 and performance reports.
               </li>
               <li>
-                Built <strong>3 to 4 custom FastMCP servers</strong> and typed
-                tools with Pydantic validation for telecom data analysis, adding
-                reusable agent workflows, lifecycle hooks, and observability
-                with Langfuse and Grafana.
+                Built multiple custom FastMCP servers and typed tools with
+                Pydantic validation for telecom data analysis, adding reusable
+                agent workflows, lifecycle hooks, and observability with
+                Langfuse and Grafana.
               </li>
               <li>
                 Optimized self-hosted Kubernetes LLM serving for AWQ-quantized
@@ -245,9 +245,9 @@
               <li>
                 Fine-tuned Llama 3.1 8B with LoRA and Unsloth on
                 <strong>30,568 Bangla conversational training samples</strong>
-                (38,210 total split across 2x T4 GPUs), lowering training loss
-                from <strong>1.67 to 0.579</strong> (best eval loss 0.5519) with
-                reproducible pipelines.
+                (38,210 total across train, validation, and test splits; model
+                sharded across 2x T4 GPUs), lowering training loss from
+                <strong>1.67 to 0.579</strong> (best eval loss 0.5519).
               </li>
             </ul>
           </article>
@@ -293,12 +293,15 @@
               embeddings
             </p>
             <p class="project-desc">
-              A typed Python API over a zero-dependency Go BPE and Unigram
-              engine, trained on 563,476 Bangla, English and Banglish records.
-              Prebuilt multi-platform wheels ship through GitHub Actions CI/CD.
-              The paired banglatok-embed-base model handles native and romanized
-              Bengali retrieval with 107M parameters in 427&nbsp;MB, 5.3x
-              smaller than BGE-M3.
+              A typed Python API with zero Python runtime dependencies over a Go
+              BPE and Unigram engine, trained on the 563,476-record base Bangla,
+              English and Banglish corpus plus dialect, permitted private speech
+              and synthetic Banglish data (584,009 records combined for
+              bn-bpe-58k). Prebuilt multi-platform wheels ship through GitHub
+              Actions CI/CD. The paired
+              banglatok-embed-base model handles native and romanized Bengali
+              retrieval with 107M parameters in 427&nbsp;MB, 5.3x smaller than
+              BGE-M3.
             </p>
             <p class="install-line">
               <code>pip install banglatok</code>
@@ -328,17 +331,19 @@
             </p>
             <dl class="specs">
               <div class="spec">
-                <dt>22%</dt>
+                <dt>25%</dt>
                 <dd>
-                  fewer tokens than GPT-4o's tokenizer on 10,000 unseen product
-                  reviews
+                  fewer tokens with bn-bpe-58k than GPT-4o's tokenizer on 10,000
+                  unseen product reviews (35% fewer on 7,935 held-out Bangla,
+                  Banglish, English and mixed-script texts)
                 </dd>
               </div>
               <div class="spec">
-                <dt>1.9 to 2.4x</dt>
+                <dt>2.8x</dt>
                 <dd>
-                  faster single-thread CPU encoding than SentencePiece Unigram,
-                  on x86_64 and ARM
+                  faster single-thread CPU encoding than SentencePiece Unigram
+                  (27,760 vocabulary) on Apple M5 (3.4x in batches of 64), on
+                  the same 7,935 texts
                 </dd>
               </div>
               <div class="spec">
@@ -387,10 +392,12 @@
               Qwen3.8-27B
             </p>
             <p class="project-desc">
-              Fine-tuned and published LoRA+ adapters on 744 class-balanced
-              PubMedQA training examples. Selected checkpoints by validation
-              macro-F1 and reported paired bootstrap 95% confidence intervals
-              against the zero-shot base models.
+              Fine-tuned and published LoRA+ adapters on 449 unique labeled
+              PubMedQA training examples oversampled to 744 class-balanced
+              examples. Selected checkpoints by validation macro-F1. Paired
+              bootstrap 95% confidence intervals against the zero-shot base
+              models show significant gains for Mistral-7B; the Qwen3.8-27B
+              intervals span zero.
             </p>
             <table class="results">
               <caption class="visually-hidden">
@@ -465,11 +472,11 @@
             </p>
             <dl class="specs">
               <div class="spec">
-                <dt>51 ms</dt>
+                <dt>48 ms</dt>
                 <dd>Piper median Bangla sentence latency on CPU</dd>
               </div>
               <div class="spec">
-                <dt>3.9%</dt>
+                <dt>3.4%</dt>
                 <dd>Piper Bangla round-trip ASR character error rate</dd>
               </div>
             </dl>
@@ -568,12 +575,6 @@
                   <a href="https://github.com/iamaber/image-analysis-and-qa"
                     >Code<span class="visually-hidden">
                       for Image Analysis &amp; Visual Q&amp;A</span
-                    ></a
-                  >
-                  <a
-                    href="https://huggingface.co/spaces/iamaber/image-analysis-and-qa-rag"
-                    >Demo<span class="visually-hidden">
-                      of Image Analysis &amp; Visual Q&amp;A</span
                     ></a
                   >
                 </span>

@@ -243,10 +243,10 @@
                 <strong>1 to 2&nbsp;s latency</strong>.
               </li>
               <li>
-                Fine-tuned Llama 3.1 8B with LoRA and Unsloth on
-                <strong>30,568 Bangla conversational training samples</strong>
-                (38,210 total across train, validation, and test splits; model
-                sharded across 2x T4 GPUs), lowering training loss from
+                Fine-tuned Llama 3.1 8B, sharded across 2x T4 GPUs, with LoRA
+                and Unsloth for 1,000 steps on a
+                <strong>30,568-sample Bangla conversational training split</strong>
+                (38,210 total), lowering training loss from
                 <strong>1.67 to 0.579</strong> (best eval loss 0.5519).
               </li>
             </ul>
@@ -351,8 +351,8 @@
                 <dd>nDCG@10 on zero-shot romanized Bengali, against BGE-M3</dd>
               </div>
               <div class="spec">
-                <dt>0.833</dt>
-                <dd>nDCG@10 on native Bangla dense retrieval</dd>
+                <dt>0.833 vs 0.849</dt>
+                <dd>nDCG@10 on native Bangla dense retrieval, against BGE-M3</dd>
               </div>
             </dl>
             <p class="stack">
@@ -468,7 +468,7 @@
               Compares Piper, Kokoro 82M, MMS-TTS, NeMo, and Edge TTS. Each cold
               start runs in a fresh subprocess to measure latency, real-time
               factor, peak memory, and ASR-based round-trip error. Piper came
-              out as the strongest offline Bangla voice.
+              out as the stronger of two offline Bangla voices tested.
             </p>
             <dl class="specs">
               <div class="spec">
@@ -477,7 +477,10 @@
               </div>
               <div class="spec">
                 <dt>3.4%</dt>
-                <dd>Piper Bangla round-trip ASR character error rate</dd>
+                <dd>
+                  Piper Bangla round-trip ASR character error rate (MMS-TTS:
+                  6.0%)
+                </dd>
               </div>
             </dl>
             <p class="stack">Piper, Kokoro, MMS-TTS, NeMo, Edge TTS, Python</p>
